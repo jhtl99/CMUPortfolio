@@ -1,112 +1,226 @@
-import { useEffect, useState } from "react";
-import HeroLeftPanel from "@/components/HeroLeftPanel";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import WarpedGrid from "@/components/GridBackground";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { projects } from "@/components/projectData";
+import { ProjectFigure } from "@/components/Projects";
 
+const last = projects.length - 1;
+const formatNumber = (value: number) => String(value).padStart(2, "0");
+const clamp = (value: number) => Math.max(0, Math.min(last, value));
 
-const Index = () => {
-  const sections = ["about", "skills", "projects", "contact"];
-  const [activeSection, setActiveSection] = useState("about");
+export default function Index() {
+  const viewport = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const seek = useRef<HTMLInputElement>(null);
+  const dragging = useRef(false);
+  const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((e) => e.isIntersecting);
-        if (visible) setActiveSection(visible.target.id);
-      },
-      { threshold: 0.5 }
-    );
-
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+  function jump(index: number) {
+    const view = viewport.current;
+    view.scrollTo({
+      top: (clamp(index) * (view.scrollHeight - view.clientHeight)) / last,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
     });
+  }
 
-    return () => observer.disconnect();
+  useLayoutEffect(() => {
+    const view = viewport.current;
+    const drum = stage.current;
+    const slider = seek.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scenes = Array.from(drum.querySelectorAll("article"));
+    let current = 0;
+    function sync() {
+      const fraction =
+        view.scrollTop / Math.max(1, view.scrollHeight - view.clientHeight);
+      const position = dragging.current
+        ? slider.valueAsNumber
+        : clamp(fraction * last);
+      current = Math.round(position);
+      setActive(current);
+      if (!dragging.current) slider.value = String(position);
+      slider.parentElement.style.setProperty(
+        "--pos",
+        (position / last) * 100 + "%",
+      );
+      // A 60° rotation joins the adjacent edges of two equal-height faces.
+      const radius = (view.clientHeight * Math.sqrt(3)) / 2;
+      scenes.forEach((scene, index) => {
+        const delta = index - position;
+        const visible = reduced.matches
+          ? index === current
+          : Math.abs(delta) < 1;
+        scene.inert = index !== current;
+        scene.style.visibility = visible ? "visible" : "hidden";
+        scene.style.transform = reduced.matches
+          ? "none"
+          : `translateZ(-${radius}px) rotateX(${-delta * 60}deg) translateZ(${radius}px)`;
+      });
+    }
+    function keydown(event: KeyboardEvent) {
+      if (
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        (event.target instanceof HTMLInputElement && event.target !== slider)
+      )
+        return;
+      const targets: Record<string, number> = {
+        ArrowUp: current - 1,
+        ArrowDown: current + 1,
+        ArrowLeft: current - 1,
+        ArrowRight: current + 1,
+        PageUp: current - 1,
+        PageDown: current + 1,
+        Home: 0,
+        End: last,
+      };
+      if (!(event.key in targets)) return;
+      event.preventDefault();
+      const scene = scenes[current];
+      if (
+        event.target !== slider &&
+        ((event.key === "ArrowDown" &&
+          scene.scrollTop + scene.clientHeight < scene.scrollHeight - 1) ||
+          (event.key === "ArrowUp" && scene.scrollTop > 0))
+      ) {
+        scene.scrollBy(0, event.key === "ArrowDown" ? 70 : -70);
+        return;
+      }
+      jump(targets[event.key]);
+    }
+    const observer = new ResizeObserver(() => {
+      drum.style.perspective = Math.max(950, view.clientHeight * 2) + "px";
+      if (!dragging.current)
+        view.scrollTop =
+          (current * (view.scrollHeight - view.clientHeight)) / last;
+      sync();
+    });
+    observer.observe(view);
+    view.addEventListener("scroll", sync);
+    reduced.addEventListener("change", sync);
+    window.addEventListener("keydown", keydown);
+    sync();
+    return () => {
+      observer.disconnect();
+      view.removeEventListener("scroll", sync);
+      reduced.removeEventListener("change", sync);
+      window.removeEventListener("keydown", keydown);
+    };
   }, []);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  function release() {
+    if (!dragging.current) return;
+    dragging.current = false;
+    const target = Math.round(seek.current.valueAsNumber);
+    viewport.current.style.scrollSnapType = "";
+    jump(target);
+  }
 
   return (
-    <div className="relative min-h-screen text-gray-200 overflow-hidden">
-      {/* ✅ Fixed gradient + animated background */}
-      {/* <div className="fixed inset-0 z-0 bg-gradient-to-br from-[#0b0b10] via-[#0d1117] to-[#101018]">
-        <AnimatedBackground
-          nodeCount={120}
-          maxDistance={400}
-          nodeSpeed={3}
-          mouseRepelDistance={250}
-          mouseRepelStrength={5}
-        />
-      </div> */}
-
-      <div className="fixed inset-0 z-0 bg-gradient-to-br from-[#0b0b10] via-[#0d1117] to-[#101018]">
-      <WarpedGrid spacing={80} warpStrength={30} warpRadius={250} />
-      </div>
-
-      {/* ✅ Fixed split layout */}
-      <div className="fixed inset-0 flex z-10">
-        {/* Left side (fixed hero) */}
-        <aside className="hidden lg:flex flex-col justify-center items-start w-2/5 xl:w-2/5 h-full px-24 pointer-events-none select-none">
-          <div className="pointer-events-auto select-auto w-full">
-            <HeroLeftPanel />
+    <div id="shell" style={{ "--count": projects.length } as CSSProperties}>
+      <header>
+        <strong>Jayden Lin</strong>
+        <span>ECE + AI at Carnegie Mellon</span>
+        <div className="byline">
+          <a href="https://github.com/jhtl99" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+          <a
+            href="https://linkedin.com/in/jaydenlin0"
+            target="_blank"
+            rel="noopener"
+          >
+            LinkedIn ↗
+          </a>
+          <a href="mailto:jaydenl@andrew.cmu.edu">Email ↗</a>
+        </div>
+      </header>
+      <main
+        ref={viewport}
+        id="viewport"
+        tabIndex={0}
+        aria-label="Scroll through projects"
+      >
+        <div id="reel">
+          <div ref={stage} id="stage">
+            {projects.map((project) => (
+              <article key={project.name} aria-label={project.title}>
+                <div className="copy">
+                  <div className="tag">{project.category}</div>
+                  <h1
+                    className={
+                      project.title === project.name ? "short" : undefined
+                    }
+                  >
+                    {project.title}
+                  </h1>
+                  <p className="result">{project.result}</p>
+                  <p>{project.summary}</p>
+                </div>
+                <ProjectFigure project={project} />
+              </article>
+            ))}
           </div>
-        </aside>
-
-        {/* ✅ Right side (fixed container, inner scroll only) */}
-        <div className="ml-auto w-full lg:w-3/5 xl:w-3/5 h-full flex flex-col">
-          <div className="h-full overflow-y-scroll no-scrollbar snap-y snap-mandatory scroll-smooth">
-            <section id="about" className="snap-start min-h-screen flex items-center">
-              <About />
-            </section>
-            <section id="skills" className="snap-start min-h-screen flex items-center">
-              <Skills />
-            </section>
-            <section id="projects" className="snap-start min-h-screen flex items-center">
-              <Projects />
-            </section>
-            <section id="contact" className="snap-start min-h-screen flex items-center">
-              <Contact />
-            </section>
-            <Footer />
+          <div id="stops" aria-hidden="true">
+            {projects.map((project) => (
+              <div key={project.name} className="stop" />
+            ))}
           </div>
         </div>
-      </div>
-
-      {/* Fixed navigation dots */}
-      <nav className="hidden lg:flex flex-col items-end fixed right-8 top-1/2 -translate-y-1/2 space-y-6 z-20">
-        {sections.map((id) => (
-          <div key={id} className="relative flex items-center gap-4 cursor-pointer group">
-            <span
-              className={`transition-all duration-300 whitespace-nowrap ${
-                activeSection === id
-                  ? "text-white text-base font-medium scale-105"
-                  : "text-gray-500 text-sm opacity-80 group-hover:opacity-100"
-              }`}
-            >
-              {id.charAt(0).toUpperCase() + id.slice(1)}
-            </span>
-
-            <button
-              onClick={() => scrollTo(id)}
-              aria-label={`Go to ${id}`}
-              className={`w-3 h-3 rounded-full flex-shrink-0 transition-all duration-300 ${
-                activeSection === id
-                  ? "bg-white scale-125 shadow-[0_0_8px_rgba(255,255,255,0.5)]"
-                  : "bg-white/30 hover:bg-white/60"
-              }`}
+      </main>
+      <footer>
+        <div className="measure">
+          <b>{formatNumber(active + 1)}</b> / {formatNumber(projects.length)}
+        </div>
+        <nav className="timeline" aria-label="Projects">
+          <div className="track">
+            <input
+              type="range"
+              aria-label="Scrub projects"
+              id="seek"
+              ref={seek}
+              min={0}
+              max={last}
+              step={0.001}
+              defaultValue={0}
+              aria-valuetext={projects[active].title}
+              onPointerDown={(event) => {
+                dragging.current = true;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                viewport.current.style.scrollSnapType = "none";
+              }}
+              onInput={(event) => {
+                const value = event.currentTarget.valueAsNumber;
+                const view = viewport.current;
+                if (dragging.current)
+                  view.scrollTop =
+                    (value * (view.scrollHeight - view.clientHeight)) / last;
+                else jump(Math.round(value));
+              }}
+              onPointerUp={release}
+              onPointerCancel={release}
+              onLostPointerCapture={release}
             />
           </div>
-        ))}
-      </nav>
+          <div className="names">
+            {projects.map((project, index) => (
+              <button
+                key={project.name}
+                style={
+                  { "--offset": (index / last) * 100 + "%" } as CSSProperties
+                }
+                aria-label={project.title}
+                data-short={project.short}
+                aria-current={index === active}
+                onClick={() => jump(index)}
+              >
+                {project.name}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </footer>
     </div>
   );
-};
-
-export default Index;
+}
