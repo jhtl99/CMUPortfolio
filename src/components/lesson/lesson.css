@@ -1,0 +1,692 @@
+.lesson {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 5vw, 64px) 72px;
+  color: var(--ink);
+  font: 20px/1.55 var(--serif);
+}
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid;
+  font-size: 18px;
+}
+.lesson-nav div {
+  display: flex;
+  gap: 24px;
+}
+.lesson-nav a {
+  padding: 6px 0;
+}
+.lesson .lesson-name {
+  font-weight: 700;
+}
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 20px 56px;
+  padding-top: 56px;
+}
+.part-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+}
+.part-main > p {
+  max-width: 64ch;
+}
+.part-notes {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding-top: 10px;
+  font: 15px/1.5 var(--note);
+  color: var(--hot);
+}
+.lesson h1 {
+  font-weight: 600;
+  font-size: clamp(38px, 5.4vw, 66px);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  overflow-wrap: normal;
+}
+.lesson h2 {
+  font-weight: 600;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.12;
+}
+.lesson h3 {
+  font-weight: 600;
+  font-size: 20px;
+}
+.lesson .lead {
+  font-size: 22px;
+}
+.lesson mark {
+  background: var(--box);
+  color: inherit;
+  padding: 0 0.12em;
+}
+.lesson .credit {
+  border-top: 1px solid;
+  padding-top: 18px;
+  max-width: none;
+  font-size: 17px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+}
+.pair > div {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.pair p {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fig {
+  display: grid;
+  gap: 14px;
+}
+.fig figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 28px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  font-size: 17px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.fig-controls {
+  display: flex;
+  gap: 8px;
+}
+.fig-controls button {
+  min-width: 68px;
+  min-height: 40px;
+  border: 1px solid;
+  font: 15px var(--note);
+}
+.fig i {
+  background: #fff;
+  transition: background 120ms;
+}
+.fig i.now {
+  background: var(--hot);
+  color: #fff;
+}
+.fig i.again {
+  background: var(--box);
+}
+.fig i.kept {
+  background: var(--ink);
+  color: #fff;
+}
+/* Pale dividers keep finished cells countable. */
+.lane i.kept,
+.slots i.kept,
+.split-row i.kept {
+  border-left-color: #8f98b0;
+}
+.tri {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 1px solid;
+}
+.tri em {
+  font-size: clamp(12px, 1.4vw, 16px);
+  text-align: center;
+  border-bottom: 1px solid;
+  margin-left: -1px;
+  padding-bottom: 4px;
+  background: #fff;
+}
+.tri i {
+  aspect-ratio: 1.25;
+  border: solid var(--ink);
+  border-width: 0 1px 1px 0;
+}
+.slots {
+  display: grid;
+  gap: 10px;
+}
+.slots > div {
+  display: grid;
+  grid-template-columns: 72px repeat(8, minmax(0, 1fr));
+  align-items: center;
+}
+.slots i {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border: 1px solid var(--ink);
+  margin-left: -1px;
+  font-style: normal;
+  font-size: clamp(13px, 2vw, 18px);
+}
+.slots i.unused {
+  background: repeating-linear-gradient(
+    135deg,
+    #fff 0 6px,
+    var(--edge) 6px 7px
+  );
+}
+.lane {
+  display: grid;
+  gap: 4px;
+}
+.lane span {
+  font-size: 17px;
+}
+.lane div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.lane i {
+  height: 30px;
+  border: 1px solid;
+  margin-left: -1px;
+  border-color: var(--ink);
+}
+.lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.lesson th {
+  font-weight: 400;
+  text-align: left;
+}
+.lesson td {
+  text-align: right;
+}
+.lesson th,
+.lesson td {
+  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
+}
+.worked caption {
+  text-align: left;
+  font-style: italic;
+  padding-bottom: 8px;
+}
+.worked thead th {
+  font-weight: 600;
+  border-color: var(--ink);
+}
+.worked thead th:not(:first-child) {
+  text-align: right;
+  padding-left: 12px;
+}
+.worked .right th,
+.worked .right td {
+  font-weight: 600;
+  background: var(--box);
+  border: 0;
+}
+.worked .right th {
+  padding-left: 6px;
+}
+.worked .right td:last-child {
+  padding-right: 6px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) 76px;
+  gap: 18px 14px;
+  align-items: center;
+  font-size: 18px;
+}
+.split-row {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+.split-row i {
+  height: 48px;
+  border: 1px solid var(--ink);
+  margin-left: -1px;
+}
+.chunks i:nth-child(4n + 5) {
+  margin-left: 7px;
+}
+.split b {
+  font-weight: 400;
+}
+.split b.done {
+  font-weight: 700;
+}
+.bars {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.bars > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.pair .bars > div {
+  grid-template-columns: 132px minmax(0, 1fr);
+}
+.pair .bars {
+  font-size: 17px;
+}
+.bars dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.bars i {
+  height: 24px;
+  min-width: 3px;
+  background: var(--ink);
+  border-radius: 0 4px 4px 0;
+}
+.bars i.quiet {
+  background: #9aa3b8;
+}
+.bars b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 44px;
+  }
+  .part-notes {
+    padding: 14px 0 0;
+    border-top: 1px solid var(--edge);
+  }
+}
+@media (max-width: 620px) {
+  .lesson {
+    font-size: 18px;
+  }
+  .lesson .lead {
+    font-size: 20px;
+  }
+  .lesson-nav {
+    font-size: 16px;
+  }
+  .lesson-nav div {
+    gap: 14px;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fig figcaption {
+    flex-direction: column;
+  }
+  .slots > div {
+    grid-template-columns: 56px repeat(8, minmax(0, 1fr));
+  }
+  .slots i {
+    height: 40px;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .split span {
+    grid-row: auto;
+  }
+  .split-row {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .split span:nth-of-type(1) { order: 1; }
+  .split b:nth-of-type(1) { order: 2; }
+  .split-row:nth-of-type(1) { order: 3; }
+  .split span:nth-of-type(2) { order: 4; margin-top: 10px; }
+  .split b:nth-of-type(2) { order: 5; margin-top: 10px; }
+  .split-row:nth-of-type(2) { order: 6; }
+  .bars > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+.fig svg {
+  height: auto;
+}
+.fig i.gone {
+  background: #e4e7ee;
+}
+.film {
+  position: relative;
+}
+.film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1600 / 880;
+  border: 1px solid var(--edge);
+}
+.film button {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  background: var(--box);
+  font-weight: 600;
+}
+.film button:hover {
+  color: var(--ink);
+  background: #fff;
+}
+.lesson img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lesson .shot {
+  border: 1px solid var(--edge);
+}
+.photos,
+.photos > div {
+  display: grid;
+  gap: 24px 36px;
+  align-content: start;
+}
+.photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.photos figcaption {
+  padding-top: 8px;
+  font-size: 17px;
+}
+.manifest thead th {
+  font-weight: 600;
+  border-color: var(--ink);
+}
+.lesson .manifest th,
+.lesson .manifest td {
+  padding: 9px 8px;
+}
+.manifest thead th:not(:first-child) {
+  text-align: right;
+}
+.manifest .reading {
+  background: var(--box);
+}
+.manifest tbody tr:not(.read, .reading) {
+  color: #6b748a;
+}
+.manifest .read th {
+  font-weight: 600;
+}
+.share {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+}
+.share i:first-child {
+  background: var(--ink);
+}
+.share i:last-child {
+  background: #9aa3b8;
+}
+.pair .share-text {
+  display: flex;
+  justify-content: space-between;
+}
+.fig .minute {
+  width: min(100%, 360px);
+  margin: 0 auto;
+}
+#shell .minute {
+  width: min(100%, 42vh);
+}
+@media (max-width: 800px) {
+  #shell .minute {
+    width: min(100%, 28vh);
+  }
+  #shell .patterns {
+    gap: 8px;
+  }
+  #shell .patterns > div {
+    gap: 3px;
+  }
+  #shell .patterns i {
+    height: 18px;
+  }
+  #shell .stream p {
+    font-size: 15px;
+  }
+}
+.queue {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+  font-size: 18px;
+}
+.queue > div {
+  display: grid;
+  gap: 8px;
+}
+.queue b {
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 56px;
+  border: 1px solid;
+  font-variant-numeric: tabular-nums;
+}
+.queue .busy b {
+  background: var(--hot);
+  color: #fff;
+}
+.queue div div {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.queue i {
+  height: 56px;
+  border: 1px solid var(--ink);
+  margin-left: -1px;
+}
+.results .missed th,
+.results .missed td {
+  background: var(--box);
+}
+.lesson .results th,
+.lesson .results td {
+  padding: 9px 8px;
+}
+.stream,
+.stream > div,
+.tracks,
+.tasks,
+.tasks > div {
+  display: grid;
+  gap: 24px;
+}
+.stream > div,
+.tasks > div {
+  gap: 8px;
+}
+.stream h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.stream > div > div {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 2px;
+}
+.stream .wait-row {
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+}
+.stream.patterns {
+  gap: 14px;
+}
+.stream.patterns > div > div {
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 0;
+}
+.patterns i {
+  height: 32px;
+  margin-left: -1px;
+}
+.stream p {
+  font-size: 18px;
+  min-height: 1.5em;
+}
+.stream i,
+.window i {
+  height: 44px;
+  border: 1px solid var(--edge);
+}
+.window {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+}
+.tracks th {
+  padding: 8px 14px;
+}
+.tracks td:first-child {
+  width: 72px;
+  text-align: left;
+}
+.tracks .pending > * {
+  visibility: hidden;
+}
+.clips {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+}
+.clips li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 14px;
+  border: 1px solid var(--edge);
+}
+.clips .checking {
+  background: var(--hot);
+  color: #fff;
+}
+.clips .like {
+  background: var(--box);
+}
+.clips .skip {
+  background: #e4e7ee;
+}
+.clips .skip span {
+  text-decoration: line-through;
+}
+.clips .ahead span {
+  visibility: hidden;
+}
+.fade {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.fade svg {
+  transition: filter 400ms;
+}
+.credits {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+}
+.credits i {
+  height: 18px;
+  border: 1px solid var(--ink);
+}
+#shell .fade {
+  width: min(100%, 62vh);
+}
+.log td {
+  width: 38%;
+}
+.log .pending > * {
+  color: transparent;
+}
+.ideas {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.ideas > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 24px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.ideas dt {
+  font-weight: 600;
+}
+.ideas dd {
+  margin: 0;
+}
+@media (max-width: 620px) {
+  .photos,
+  .ideas > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .queue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .queue > div:nth-child(2) {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .queue b {
+    width: auto;
+  }
+  .queue i {
+    height: 36px;
+  }
+  .lesson .manifest {
+    font-size: 15px;
+  }
+  .lesson .manifest th,
+  .lesson .manifest td {
+    padding: 8px 3px;
+  }
+}
+/* The reel shows one figure per screen, so its panels stay side by side. */
+#shell .pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(14px, 2.5vw, 36px);
+}
+#shell .pair p,
+#shell .fig figcaption {
+  font-size: 16px;
+}
+@media (max-width: 800px) {
+  #shell .pair p,
+  #shell .fig figcaption {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fig i {
+    transition: none;
+  }
+}

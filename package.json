@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && cp dist/index.html dist/404.html && for page in loadpilot needle capsure video-qa coffee fixmyfeed; do mkdir -p dist/$page && cp dist/index.html dist/$page/; done",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

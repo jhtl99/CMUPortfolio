@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Link } from "react-router-dom";
 import { projects } from "@/components/projectData";
 import { ProjectFigure } from "@/components/Projects";
 
@@ -96,6 +97,12 @@ export default function Index() {
           (current * (view.scrollHeight - view.clientHeight)) / last;
       sync();
     });
+    // Coming back from a project page returns to that project.
+    const start = projects.findIndex(
+      (project) => project.page && location.hash === `#${project.page}`,
+    );
+    if (start > 0)
+      view.scrollTop = (start * (view.scrollHeight - view.clientHeight)) / last;
     observer.observe(view);
     view.addEventListener("scroll", sync);
     reduced.addEventListener("change", sync);
@@ -157,8 +164,17 @@ export default function Index() {
                   </h1>
                   <p className="result">{project.result}</p>
                   <p>{project.summary}</p>
+                  {project.page && (
+                    <Link className="more" to={`/${project.page}`}>
+                      See how it works
+                    </Link>
+                  )}
                 </div>
-                <ProjectFigure project={project} />
+                {project.Animation ? (
+                  <project.Animation />
+                ) : (
+                  <ProjectFigure project={project} />
+                )}
               </article>
             ))}
           </div>

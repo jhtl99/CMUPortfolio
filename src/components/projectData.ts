@@ -1,11 +1,10 @@
-import {
-  truck,
-  attention,
-  video,
-  memory,
-  routing,
-  contract,
-} from "./projectDiagrams";
+import { truck } from "./projectDiagrams";
+import { PatternFigure } from "./lesson/coffeeFigures";
+import { ColorFigure } from "./lesson/fixmyfeedFigures";
+import { RingFigure } from "./lesson/capsureFigures";
+import { WindowFigure } from "./lesson/videoFigures";
+import { RecomputeFigure } from "./lesson/needleFigures";
+
 export const projects = [
   {
     title: "LoadPilot",
@@ -14,11 +13,11 @@ export const projects = [
     summary:
       "LoadPilot reads a freight manifest with AI and plans where to place each item in a truck. The layout has to fit the cargo while keeping weight and balance within limits.",
     name: "LoadPilot",
+    page: "loadpilot",
     short: "Load",
     label: "Cargo placement",
     kind: "Illustrative demo",
     initial: 14,
-    min: 0,
     max: 18,
     action: "Load cargo",
     draw: truck,
@@ -26,16 +25,24 @@ export const projects = [
   {
     title: "Fast LLM Decoding in Needle",
     category: "GPU systems",
-    result: "48× lower per-token latency",
+    result: "48× faster steps from the cache alone",
     summary:
-      "I built a KV cache and custom CUDA attention kernels in Needle. At batch size 8, Needle beat vLLM and SGLang in our benchmark.",
+      "Our team of three added a KV cache and custom CUDA attention kernels to Needle. In our attention benchmark, it edged past vLLM and SGLang at batch size 8.",
     name: "Needle",
+    page: "needle",
     short: "LLM",
-    label: "Attention pass",
-    kind: "Schematic",
-    initial: 2,
-    options: ["Unfused", "Fused", "Split"],
-    draw: attention,
+    Animation: RecomputeFigure,
+  },
+  {
+    title: "CapSure",
+    category: "Wearable hardware",
+    result: "Saves the last 60 seconds with one press",
+    summary:
+      "Our team of three built a camera into a baseball cap for pool players. It is always holding the last minute, so you can keep a shot after you’ve made it.",
+    name: "CapSure",
+    page: "capsure",
+    short: "Cap",
+    Animation: RingFigure,
   },
   {
     title: "Memory for Streaming Video QA",
@@ -45,54 +52,29 @@ export const projects = [
       "Our team of five compared four ways to remember earlier events in a video. Pairing an event log with key frames improved recall without additional training.",
     name: "Video QA",
     short: "Video",
-    label: "Past-event accuracy",
-    kind: "Reported results",
-    initial: 1,
-    options: ["Baseline", "Log + frames"],
-    draw: video,
+    page: "video-qa",
+    Animation: WindowFigure,
   },
   {
     title: "Coffee",
     category: "OS prefetching with sequence models",
-    result: "15% higher cache hit rate",
+    result: "Learns the memory patterns simple rules miss",
     summary:
-      "Can a model predict what memory a program will access next? Coffee uses LSTMs and attention to anticipate those accesses and outperformed heuristic prefetchers.",
+      "Can a model predict what memory a program will need next? Coffee uses LSTMs and attention to fetch it early, before the program has to stop and wait.",
     name: "Coffee",
+    page: "coffee",
     short: "OS",
-    label: "Access sequence",
-    kind: "Illustrative demo",
-    initial: 3,
-    min: 2,
-    max: 7,
-    action: "Step through",
-    draw: memory,
+    Animation: PatternFigure,
   },
   {
     title: "FixMyFeed",
     category: "Chrome extension",
     result: "YHack finalist",
     summary:
-      "A lightweight classifier screens short videos for low-effort content. Only uncertain cases go to a language model for a second opinion.",
+      "Our Chrome extension checks each short video and skips the ones you don’t want. The more you watch, the more color drains out of the page.",
     name: "FixMyFeed",
+    page: "fixmyfeed",
     short: "Feed",
-    label: "Video routing",
-    kind: "Illustrative demo",
-    initial: 1,
-    options: ["Clear keep", "Uncertain", "Clear filter"],
-    draw: routing,
-  },
-  {
-    title: "Explainable Contract Classification",
-    category: "Current research · Amazon × CMU",
-    result: "A clause and a rule for each prediction",
-    summary:
-      "I’m working on an LLM pipeline that identifies accounting concepts in contracts. Each flag points back to the exact wording and the rule that supports it.",
-    name: "Research",
-    short: "CMU",
-    label: "Evidence trail",
-    kind: "Illustrative demo",
-    initial: 0,
-    options: ["Clause", "Rule", "Prediction"],
-    draw: contract,
+    Animation: ColorFigure,
   },
 ];

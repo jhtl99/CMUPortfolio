@@ -4,7 +4,17 @@
 
 body {
   margin: 0;
-  background: #f6f5ef;
+  background: #fff;
+}
+:root {
+  --bg: #fff;
+  --ink: #14203f;
+  --hot: #c4123f;
+  --box: #ffe45c;
+  --paper: var(--bg);
+  --edge: color-mix(in srgb, var(--ink) 23%, transparent);
+  --note: "Public Sans", Arial, sans-serif;
+  --serif: "STIX Two Text", "Times New Roman", serif;
 }
 #reel {
   height: calc(100% * var(--count));
@@ -12,20 +22,9 @@ body {
 }
 #shell {
   margin: 0;
-  --bg: #f6f5ef;
-  --ink: #191a17;
-  --hot: #c93d0d;
-  --box: #ff6026;
-  --paper: var(--bg);
-  --edge: color-mix(in srgb, var(--ink) 23%, transparent);
   color: var(--ink);
   background: var(--bg);
-  font:
-    16px/1.45 "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif;
-  letter-spacing: -0.015em;
+  font: 17px/1.45 var(--serif);
 }
 button,
 a {
@@ -73,8 +72,7 @@ header {
   border-bottom: 1px solid;
 }
 header strong {
-  font-size: 25px;
-  letter-spacing: -0.06em;
+  font-size: 24px;
 }
 header span {
   opacity: 0.72;
@@ -132,15 +130,26 @@ figure {
   margin: 0;
 }
 h1 {
-  font-weight: 500;
-  font-size: clamp(34px, min(5.5vw, 8.5vh), 105px);
-  letter-spacing: -0.072em;
+  font-weight: 600;
+  font-size: clamp(34px, min(5.2vw, 8.2vh), 96px);
+  letter-spacing: -0.02em;
   line-height: 0.99;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .copy h1.short {
-  font-size: min(7.6vw, 13vh);
+  font-size: min(6.8vw, 13vh, 120px);
+}
+.more {
+  justify-self: start;
+  padding: 9px 16px;
+  border: 2px solid var(--ink);
+  background: var(--box);
+  font-weight: 600;
+}
+.more:hover {
+  color: var(--ink);
+  background: var(--bg);
 }
 .copy p {
   font-size: clamp(16px, 1.3vw, 23px);
@@ -151,7 +160,6 @@ h1 {
   font-size: clamp(21px, 2vw, 38px);
   color: var(--hot);
   line-height: 1.1;
-  letter-spacing: -0.045em;
   max-width: 26ch;
 }
 .tag,
@@ -161,15 +169,10 @@ output,
 .measure,
 .names {
   font:
-    12px/1.4 "SFMono-Regular",
-    Consolas,
-    monospace;
+    14px/1.4 "Public Sans",
+    Arial,
+    sans-serif;
   letter-spacing: 0;
-}
-.tag,
-.label {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 figure {
   min-width: 0;
@@ -177,7 +180,7 @@ figure {
 .label {
   justify-content: space-between;
   opacity: 0.72;
-  font-size: 11px;
+  font-size: 13px;
 }
 svg {
   width: 100%;
@@ -186,7 +189,7 @@ svg {
 }
 svg text {
   font-size: 18px;
-  font-family: "SFMono-Regular", monospace;
+  font-family: "Public Sans", Arial, sans-serif;
   fill: var(--ink);
 }
 .tools {
@@ -227,9 +230,7 @@ footer {
 }
 .measure b {
   font:
-    500 44px/1 "Helvetica Neue",
-    Arial;
-  letter-spacing: -0.06em;
+    600 44px/1 var(--serif);
 }
 .timeline {
   flex: 1;
@@ -303,7 +304,7 @@ footer {
   }
   header {
     padding: 9px 0;
-    font-size: 12px;
+    font-size: 14px;
   }
   header strong {
     font-size: 19px;
@@ -339,7 +340,7 @@ footer {
   }
   .label,
   .tag {
-    font-size: 10px;
+    font-size: 13px;
   }
   svg {
     height: min(26vh, 56vw);

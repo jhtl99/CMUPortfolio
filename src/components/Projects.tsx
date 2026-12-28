@@ -15,32 +15,18 @@ export function ProjectFigure({ project }: { project: Project }) {
         {image}
       </svg>
       <div className="tools">
-        {project.options ? (
-          project.options.map((option, index) => (
-            <button
-              key={option}
-              aria-pressed={value === index}
-              onClick={() => setValue(index)}
-            >
-              {option}
-            </button>
-          ))
-        ) : (
-          <>
-            <span>{project.action}</span>
-            <input
-              type="range"
-              aria-label={project.label}
-              min={project.min}
-              max={project.max}
-              value={value}
-              onChange={(event) => setValue(event.currentTarget.valueAsNumber)}
-            />
-            <output>
-              {value} / {project.max}
-            </output>
-          </>
-        )}
+        <span>{project.action}</span>
+        <input
+          type="range"
+          aria-label={project.label}
+          min={0}
+          max={project.max}
+          value={value}
+          onChange={(event) => setValue(event.currentTarget.valueAsNumber)}
+        />
+        <output>
+          {value} / {project.max}
+        </output>
       </div>
       <figcaption className="note" aria-live="polite">
         {note}
